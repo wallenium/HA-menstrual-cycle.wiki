@@ -32,12 +32,10 @@ This page documents every frontend resource in the integration, including the sh
 
 `theme_mode: auto`, `light`, and `dark` are available on the main card.
 
-<img width="494" height="779" alt="Light theme example" src="https://github.com/user-attachments/assets/1ab5a772-8bcb-4936-aacf-fe19266a6a31" />
-<img width="494" height="779" alt="Dark theme example" src="https://github.com/user-attachments/assets/850b9750-fd2f-48fc-80b7-90cd182b4fe0" />
-
 ---
 
 ## 1. Main interactive card
+<img width="292" height="447" alt="Menstrual Cycle Card" src="https://github.com/user-attachments/assets/c0e1a498-4960-4abb-9e13-45f03a64107d" />
 
 **File:** `menstruation-cycle-card.js`  
 **Card type:** `custom:menstruation-cycle-card`
@@ -74,32 +72,7 @@ calendar_edit_enabled: true
 **Use cases:** daily input, editing history, primary dashboard card  
 **Recommended companions:** compact status, calendar, countdown timer
 
-## 2. Compact cycle card resource
-
-**File:** `menstruation-cycle-card-compact.js`  
-**Card type:** `custom:menstruation-cycle-card`
-
-Compact resource variant for tighter dashboard layouts.
-
-```yaml
-type: custom:menstruation-cycle-card
-entity: sensor.anna
-title: Anna (Compact)
-show_editor: false
-show_fertile_period: true
-```
-
-| Option | Purpose |
-| --- | --- |
-| `entity` or `entry_id` | Target profile |
-| `title` | Card title |
-| `show_editor` | Usually disabled in compact layouts |
-| `show_fertile_period` | Keep phase context visible |
-
-**Use cases:** sidebars, narrow tablet columns, mobile dashboards  
-**Recommended companions:** main card, compact status
-
-## 3. Compact status card
+## 2. Compact status card
 <img width="371" height="106" alt="Compact Card" src="https://github.com/user-attachments/assets/33364a90-a5ba-49c1-ad4b-8b97654d7e64" />
 
 **File:** `menstruation-cycle-compact-status-card.js`  
@@ -123,7 +96,8 @@ show_title: false
 **Use cases:** header rows, overview pages, phone dashboards  
 **Recommended companions:** main card, countdown timer
 
-## 4. History row card
+## 3. History row card
+<img width="1124" height="445" alt="History row card" src="https://github.com/user-attachments/assets/5cba9b65-3a11-44c8-9b10-65c9f1dadd6a" />
 
 **File:** `menstruation-cycle-history-card-row.js`  
 **Card type:** `custom:menstruation-cycle-history-card-row`
@@ -156,7 +130,7 @@ num_predicted_cycles: 6
 **Use cases:** reviewing trends, comparing recent cycles  
 **Recommended companions:** calendar, heatmap, statistics
 
-## 5. Heatmap card
+## 4. Heatmap card
 <img width="371" height="572" alt="Heatmap Card" src="https://github.com/user-attachments/assets/46e271b1-f560-48e7-b4d8-7c7d2394c670" />
 
 **File:** `menstruation-cycle-heatmap-card.js`  
@@ -195,7 +169,7 @@ symptom_entities:
 **Use cases:** spotting recurring timing patterns  
 **Recommended companions:** history row, statistics
 
-## 6. Calendar card
+## 5. Calendar card
 <img width="374" height="533" alt="Calendar Card" src="https://github.com/user-attachments/assets/24e7e4b9-ea14-4d10-bcc1-1c9735532f40" />
 
 **File:** `menstruation-calendar-card.js`  
@@ -229,7 +203,8 @@ num_predicted_cycles: 6
 **Use cases:** month planning, reviewing dates, shared household visibility  
 **Recommended companions:** main card, history row
 
-## 7. Countdown timer card
+## 6. Countdown timer card
+<img width="292" height="432" alt="Countdown timer card" src="https://github.com/user-attachments/assets/c0829b12-4421-4359-8d7d-aaefbdda7de8" />
 
 **File:** `menstruation-countdown-timer.js`  
 **Card type:** `custom:menstruation-countdown-timer`
@@ -258,7 +233,8 @@ liner_duration: 8
 **Use cases:** active-period reminders and one-tap logging  
 **Recommended companions:** statistics, inventory card
 
-## 8. Product inventory card
+## 7. Product inventory card
+<img width="290" height="703" alt="Product inventory card" src="https://github.com/user-attachments/assets/6264911b-dbe5-4d9f-b1f0-f771d07bf7a4" />
 
 **File:** `menstruation-product-inventory-card.js`  
 **Card type:** `custom:menstruation-product-inventory-card`
@@ -292,7 +268,7 @@ visible_products:
 **Use cases:** shared households, supply planning, shopping reminders  
 **Recommended companions:** countdown timer, statistics card
 
-## 9. Statistics card
+## 8. Statistics card
 
 **File:** `menstruation-statistics-card.js`  
 **Card type:** `custom:menstruation-statistics-card`
@@ -324,7 +300,7 @@ When product logging is active, the profile sensor exposes usage-related attribu
 
 These attributes power the hygiene-focused parts of the statistics and timer workflows.
 
-## 10. Shared icons helper
+## 9. Shared icons helper
 
 **File:** `menstruation-icons.js`  
 **Card type:** none - shared helper asset
