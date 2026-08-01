@@ -269,6 +269,8 @@ visible_products:
 **Recommended companions:** countdown timer, statistics card
 
 ## 8. Statistics card
+<img width="294" height="689" alt="Statistics Card" src="https://github.com/user-attachments/assets/3b2b8611-8a19-4be6-8f09-124f4ac0af32" />
+
 
 **File:** `menstruation-statistics-card.js`  
 **Card type:** `custom:menstruation-statistics-card`
