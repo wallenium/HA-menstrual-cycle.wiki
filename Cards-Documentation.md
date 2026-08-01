@@ -100,6 +100,7 @@ show_fertile_period: true
 **Recommended companions:** main card, compact status
 
 ## 3. Compact status card
+<img width="371" height="106" alt="Compact Card" src="https://github.com/user-attachments/assets/33364a90-a5ba-49c1-ad4b-8b97654d7e64" />
 
 **File:** `menstruation-cycle-compact-status-card.js`  
 **Card type:** `custom:menstruation-cycle-compact-status`
@@ -156,6 +157,7 @@ num_predicted_cycles: 6
 **Recommended companions:** calendar, heatmap, statistics
 
 ## 5. Heatmap card
+<img width="371" height="572" alt="Heatmap Card" src="https://github.com/user-attachments/assets/46e271b1-f560-48e7-b4d8-7c7d2394c670" />
 
 **File:** `menstruation-cycle-heatmap-card.js`  
 **Card type:** `custom:menstruation-cycle-heatmap-card`
@@ -194,6 +196,7 @@ symptom_entities:
 **Recommended companions:** history row, statistics
 
 ## 6. Calendar card
+<img width="374" height="533" alt="Calendar Card" src="https://github.com/user-attachments/assets/24e7e4b9-ea14-4d10-bcc1-1c9735532f40" />
 
 **File:** `menstruation-calendar-card.js`  
 **Card type:** `custom:menstruation-calendar-card`
