@@ -8,7 +8,7 @@ Thank you for helping translate HA Menstruation Cycle! This guide explains how t
 |----------|-------------------------------|--------------------------|--------|
 | 🇬🇧 English | ✅ `en.json` | ✅ `en.json` | 100% |
 | 🇩🇪 German | ✅ `de.json` | ✅ `de.json` | 100% |
-| 🇸🇪 Swedish | 🟡 `sv.json` (template) | 🟡 `sv.json` (template) | 0% – Volunteers welcome! |
+| 🇸🇪 Swedish | ✅ `sv.json` (template) | ✅ `sv.json` (template) | 100% |
 | 🇫🇷 French | 🟡 `fr.json` (template) | 🟡 `fr.json` (template) | 0% – Volunteers welcome! |
 | 🇪🇸 Spanish | 🟡 `es.json` (template) | 🟡 `es.json` (template) | 0% – Volunteers welcome! |
 
