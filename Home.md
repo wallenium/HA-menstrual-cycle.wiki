@@ -10,6 +10,7 @@ It is designed for people who want menstrual-cycle data to stay inside Home Assi
 
 - HACS-ready integration with UI setup
 - Multiple profiles in one Home Assistant instance
+- A ready-made **Cycle Dashboard** in the sidebar (today actions, forecasts, charts, calendar, supplies, doctor report, own views, Teen design)
 - Interactive and compact dashboard cards
 - Cycle history, predictions, statistics, and heatmap views
 - Product usage logging and household inventory workflows
@@ -21,12 +22,13 @@ It is designed for people who want menstrual-cycle data to stay inside Home Assi
 2. Search for **menstruation cycle** and install the integration
 3. Add a user profile with a friendly name
 4. Restart Home Assistant
-5. Add card: `custom:menstruation-cycle-card`
+5. Open **Cycle Dashboard** in the sidebar, or add a card such as `custom:menstruation-gauge-card` (the "Add card" dialog shows a preview)
 6. Add the daily refresh automation from [`/examples/daily_recalculate_days_until_next_start.yaml`](../examples/daily_recalculate_days_until_next_start.yaml)
 
 ## Documentation Pages
 
 - [Installation Guide](Installation.md)
+- [Dashboard Panel](Dashboard-Panel.md)
 - [Cards & Configuration](Cards-Documentation.md)
 - [Services & Automations](Services-&-Automations.md)
 - [FAQ & Troubleshooting](FAQ-&-Troubleshooting.md)
@@ -59,7 +61,8 @@ HA-menstrual-cycle/
         │   ├── de.json
         │   └── en.json
         └── www/
-            ├── menstruation-cycle-card.js
+            ├── menstruation-cycle-dashboard-panel.js
+            ├── menstruation-gauge-card.js
             ├── menstruation-cycle-card-compact.js
             ├── menstruation-cycle-compact-status-card.js
             ├── menstruation-cycle-history-card-row.js
@@ -68,7 +71,11 @@ HA-menstrual-cycle/
             ├── menstruation-countdown-timer.js
             ├── menstruation-product-inventory-card.js
             ├── menstruation-statistics-card.js
-            └── menstruation-icons.js
+            ├── menstruation-pill-card.js
+            ├── menstruation-support-card.js
+            ├── menstruation-functions.js
+            ├── menstruation-i18n.js
+            └── translations/
 ```
 
 ## Why This Structure?

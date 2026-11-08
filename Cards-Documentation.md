@@ -1,12 +1,19 @@
 # Cards & Configuration
 
-This page documents every frontend resource in the integration, including the shared helper module. Card examples assume a profile sensor such as `sensor.anna`.
+This page documents every card of the integration. Card examples assume a profile sensor such as `sensor.anna`. If you only want a ready-made dashboard, use the **[Dashboard Panel](Dashboard-Panel)** in the sidebar instead: it contains all of these cards and needs no configuration.
+
+All cards appear in the "Add card" dialog of Home Assistant with a live preview of your first cycle sensor (the statistics, support and inventory cards have no preview). Every card works with the standard card editor; the YAML options below are optional.
+
+The screenshots show invented demo data. All cards follow the **Teen design** switch of the [Dashboard Panel](Dashboard-Panel#appearance-and-teen-design) (look only).
 
 ## Card Selection Guide
 
 ### Good standalone choices
-- `custom:menstruation-cycle-card` for daily interaction
+- `custom:menstruation-gauge-card` for daily interaction
 - `custom:menstruation-cycle-compact-status` for quick status display
+- `custom:menstruation-cycle-card` for a small status tile with quick log
+- `custom:menstruation-pill-card` for the pill pack
+- `custom:menstruation-support-card` for first periods and teens
 - `custom:menstruation-calendar-card` for month planning
 - `custom:menstruation-cycle-history-card-row` for recent trends
 - `custom:menstruation-cycle-heatmap-card` for long-term pattern review
@@ -15,8 +22,8 @@ This page documents every frontend resource in the integration, including the sh
 - `custom:menstruation-statistics-card` for analytics and hygiene review
 
 ### Recommended combinations
-- **Daily dashboard:** main card + compact status + countdown timer
-- **Planning dashboard:** calendar + history row + main card
+- **Daily dashboard:** gauge card + compact status + countdown timer
+- **Planning dashboard:** calendar + history row + gauge card
 - **Analytics dashboard:** heatmap + statistics + history row
 - **Household dashboard:** inventory card + countdown timer + statistics card
 
@@ -25,25 +32,25 @@ This page documents every frontend resource in the integration, including the sh
 | Layout | Recommended cards |
 | --- | --- |
 | Phone | compact status, countdown timer, calendar |
-| Tablet | main card, calendar, statistics |
-| Desktop | main card, history row, heatmap, statistics, inventory |
+| Tablet | gauge card, calendar, statistics |
+| Desktop | gauge card, history row, heatmap, statistics, inventory |
 
 ## Theme examples
 
-`theme_mode: auto`, `light`, and `dark` are available on the main card.
+`theme_mode: auto`, `light`, and `dark` are available on the gauge card.
 
 ---
 
-## 1. Main interactive card
-<img width="292" height="447" alt="Menstrual Cycle Card" src="https://github.com/user-attachments/assets/c0e1a498-4960-4abb-9e13-45f03a64107d" />
+## 1. Gauge card (main card)
+<img width="452" alt="Menstrual Cycle Card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/gauge-card.png" />
 
-**File:** `menstruation-cycle-card.js`  
-**Card type:** `custom:menstruation-cycle-card`
+**File:** `menstruation-gauge-card.js`  
+**Card type:** `custom:menstruation-gauge-card`
 
-Daily-use card for cycle status, editing, calendar navigation, and profile-specific interaction.
+Daily-use card: the cycle as a ring with today's position, the days until the next period (with the expected window), fertile window and ovulation markers, a scrollable month strip below it, and a day dialog for logging symptoms, pain strength and period days.
 
 ```yaml
-type: custom:menstruation-cycle-card
+type: custom:menstruation-gauge-card
 entity: sensor.anna
 friendly_name: Anna
 title: Cycle of Anna
@@ -73,7 +80,7 @@ calendar_edit_enabled: true
 **Recommended companions:** compact status, calendar, countdown timer
 
 ## 2. Compact status card
-<img width="371" height="106" alt="Compact Card" src="https://github.com/user-attachments/assets/33364a90-a5ba-49c1-ad4b-8b97654d7e64" />
+<img width="392" alt="Compact Card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/cycle-compact-status.png" />
 
 **File:** `menstruation-cycle-compact-status-card.js`  
 **Card type:** `custom:menstruation-cycle-compact-status`
@@ -94,10 +101,10 @@ show_title: false
 | `show_title` | Show or hide the label |
 
 **Use cases:** header rows, overview pages, phone dashboards  
-**Recommended companions:** main card, countdown timer
+**Recommended companions:** gauge card, countdown timer
 
 ## 3. History row card
-<img width="1124" height="445" alt="History row card" src="https://github.com/user-attachments/assets/5cba9b65-3a11-44c8-9b10-65c9f1dadd6a" />
+<img width="1132" alt="History row card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/cycle-history-card-row.png" />
 
 **File:** `menstruation-cycle-history-card-row.js`  
 **Card type:** `custom:menstruation-cycle-history-card-row`
@@ -131,7 +138,7 @@ num_predicted_cycles: 6
 **Recommended companions:** calendar, heatmap, statistics
 
 ## 4. Heatmap card
-<img width="371" height="572" alt="Heatmap Card" src="https://github.com/user-attachments/assets/46e271b1-f560-48e7-b4d8-7c7d2394c670" />
+<img width="452" alt="Heatmap Card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/cycle-heatmap-card.png" />
 
 **File:** `menstruation-cycle-heatmap-card.js`  
 **Card type:** `custom:menstruation-cycle-heatmap-card`
@@ -170,7 +177,7 @@ symptom_entities:
 **Recommended companions:** history row, statistics
 
 ## 5. Calendar card
-<img width="374" height="533" alt="Calendar Card" src="https://github.com/user-attachments/assets/24e7e4b9-ea14-4d10-bcc1-1c9735532f40" />
+<img width="452" alt="Calendar Card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/calendar-card.png" />
 
 **File:** `menstruation-calendar-card.js`  
 **Card type:** `custom:menstruation-calendar-card`
@@ -201,10 +208,10 @@ num_predicted_cycles: 6
 | `num_predicted_cycles` | Limit forecast count |
 
 **Use cases:** month planning, reviewing dates, shared household visibility  
-**Recommended companions:** main card, history row
+**Recommended companions:** gauge card, history row
 
 ## 6. Countdown timer card
-<img width="292" height="432" alt="Countdown timer card" src="https://github.com/user-attachments/assets/c0829b12-4421-4359-8d7d-aaefbdda7de8" />
+<img width="392" alt="Countdown timer card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/countdown-timer.png" />
 
 **File:** `menstruation-countdown-timer.js`  
 **Card type:** `custom:menstruation-countdown-timer`
@@ -234,7 +241,7 @@ liner_duration: 8
 **Recommended companions:** statistics, inventory card
 
 ## 7. Product inventory card
-<img width="290" height="703" alt="Product inventory card" src="https://github.com/user-attachments/assets/6264911b-dbe5-4d9f-b1f0-f771d07bf7a4" />
+<img width="392" alt="Product inventory card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/product-inventory-card.png" />
 
 **File:** `menstruation-product-inventory-card.js`  
 **Card type:** `custom:menstruation-product-inventory-card`
@@ -269,7 +276,7 @@ visible_products:
 **Recommended companions:** countdown timer, statistics card
 
 ## 8. Statistics card
-<img width="294" height="689" alt="Statistics Card" src="https://github.com/user-attachments/assets/3b2b8611-8a19-4be6-8f09-124f4ac0af32" />
+<img width="452" alt="Statistics Card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/statistics-card.png" />
 
 
 **File:** `menstruation-statistics-card.js`  
@@ -302,28 +309,100 @@ When product logging is active, the profile sensor exposes usage-related attribu
 
 These attributes power the hygiene-focused parts of the statistics and timer workflows.
 
-## 9. Shared icons helper
+## 9. Shared helper modules
 
-**File:** `menstruation-icons.js`  
-**Card type:** none - shared helper asset
+**Files:** `menstruation-functions.js`, `menstruation-i18n.js`  
+**Card type:** none - shared helper assets
 
-This module provides shared icon assets and helpers used by multiple cards for state, product, and pregnancy icons.
-
-| Item | Purpose |
-| --- | --- |
-| Shared SVG/icon mapping | Reused across frontend cards |
-| Asset base URL handling | Keeps icon loading consistent |
-| Product/state icon lookup | Standardizes visuals |
+`menstruation-functions.js` holds the helpers used by several cards (period window text, error states, the Teen design look for the standalone cards, full-history loading). `menstruation-i18n.js` loads the translations (German, English, Spanish, French, Swedish).
 
 **Use cases:** loaded indirectly by frontend cards  
 **Recommended companions:** all card resources
+
+## 10. Status badge card
+<img width="392" alt="Status badge card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/cycle-card.png" />
+
+**File:** `menstruation-cycle-card-compact.js`  
+**Card type:** `custom:menstruation-cycle-card`
+
+Small card: a status banner (Neutral, Fertile, Period, PMS, ...), the cycle day with the expected period window, and four quick-log buttons for pain types.
+
+```yaml
+type: custom:menstruation-cycle-card
+entity: sensor.anna
+```
+
+| Option | Purpose |
+| --- | --- |
+| `entity` | Target profile |
+
+**Use cases:** small status tile with a quick log  
+**Recommended companions:** compact status, calendar
+
+## 11. Pill pack card
+<img width="452" alt="Pill pack card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/pill-card.png" />
+
+**File:** `menstruation-pill-card.js`  
+**Card type:** `custom:menstruation-pill-card`
+
+Blister view of the pill pack: taken pills (check mark), pause days, today's pill. Tap today's pill to log it. A forgotten day can be added afterwards by tapping its cell; with several forgotten days the card asks whether a new pack starts today. The card only has data when contraception method "pill" is set for the profile.
+
+```yaml
+type: custom:menstruation-pill-card
+entity: sensor.anna
+title: Pill pack
+show_legend: true
+```
+
+| Option | Purpose |
+| --- | --- |
+| `entity` | Target profile |
+| `title` | Card title |
+| `show_legend` | Show the legend below the blister |
+
+**Use cases:** daily pill logging, catching up forgotten days  
+**Recommended companions:** gauge card, calendar
+
+## 12. Support card
+<img width="452" alt="Support card" src="https://raw.githubusercontent.com/wiki/wallenium/HA-menstrual-cycle/images/cards/support-card.png" />
+
+**File:** `menstruation-support-card.js`  
+**Card type:** `custom:menstruation-support-card`
+
+Age-appropriate help for young people in the early stages: school-day helper reminders, a glossary, a phase graphic, how-to guides (period underwear, cups), a "pack your kit" checklist, school situations and reassurance cards ("Is this normal?"). The card is shown for profiles before the first period or in the early period years. The content is general information, not medical advice.
+
+```yaml
+type: custom:menstruation-support-card
+entity: sensor.anna
+show_reminders: true
+show_glossary: true
+show_phases_graphic: true
+show_hygiene_cards: true
+show_reassurance_cards: true
+show_kit_list: true
+show_school_scenarios: true
+```
+
+| Option | Purpose |
+| --- | --- |
+| `entity` | Target profile |
+| `show_reminders` | School-day helper reminders |
+| `show_glossary` | Glossary of common terms |
+| `show_phases_graphic` | Cycle phase graphic |
+| `show_hygiene_cards` | How-to guides |
+| `show_reassurance_cards` | "Is this normal?" cards |
+| `show_kit_list` | "Pack your kit" checklist |
+| `show_school_scenarios` | Situations at school |
+
+**Use cases:** first periods, parents and teens  
+**Recommended companions:** compact status, calendar
 
 ## Example dashboard stack
 
 ```yaml
 type: vertical-stack
 cards:
-  - type: custom:menstruation-cycle-card
+  - type: custom:menstruation-gauge-card
     entity: sensor.anna
     title: Cycle Overview
     show_editor: true
