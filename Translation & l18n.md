@@ -1,16 +1,20 @@
 # Translation Guide
 
-Thank you for helping translate HA Menstruation Cycle! This guide explains how to contribute a translation for Swedish (sv), French (fr), Spanish (es), or any other language.
+Thank you for helping translate HA Menstruation Cycle! This guide explains how to proofread or improve Swedish (sv), French (fr), Spanish (es) or German (de), or to add another language.
 
 ## Translation status
 
+Every language file has all keys of the English file (frontend 1579, backend 689). French, Spanish and Swedish were translated by the maintainers with machine support and are **not yet reviewed by native speakers**; proofreading is the most useful contribution.
+
 | Language | Frontend (`www/translations/`) | Backend (`translations/`) | Status |
 |----------|-------------------------------|--------------------------|--------|
-| 🇬🇧 English | ✅ `en.json` | ✅ `en.json` | 100% |
-| 🇩🇪 German | ✅ `de.json` | ✅ `de.json` | 100% |
-| 🇸🇪 Swedish | ✅ `sv.json` (template) | ✅ `sv.json` (template) | 100% |
-| 🇫🇷 French | 🟡 `fr.json` (template) | 🟡 `fr.json` (template) | 96% – Volunteers welcome! |
-| 🇪🇸 Spanish | 🟡 `es.json` (template) | 🟡 `es.json` (template) | 95% – Volunteers welcome! |
+| English | `en.json` | `en.json` | Reference |
+| German | `de.json` | `de.json` | Complete (maintainer's language) |
+| Swedish | `sv.json` | `sv.json` | Complete, needs a native review |
+| French | `fr.json` | `fr.json` | Complete, needs a native review |
+| Spanish | `es.json` | `es.json` | Complete, needs a native review |
+
+The dashboard, the cards and the push notifications use the language of the Home Assistant user.
 
 ## How to translate
 
@@ -32,7 +36,7 @@ There are two sets of files to translate:
 custom_components/menstruation_cycle/www/translations/sv.json
 ```
 
-This file contains ~428 keys used in the Lovelace dashboard cards. It is already populated with English text as a reference. Replace each English value with the translated text.
+This file contains about 1,600 keys used in the dashboard cards and the sidebar dashboard. To improve a language, read its file and correct wording that sounds wrong or unnatural in context.
 
 **Backend strings (config flow, options, services):**
 
@@ -40,7 +44,7 @@ This file contains ~428 keys used in the Lovelace dashboard cards. It is already
 custom_components/menstruation_cycle/translations/sv.json
 ```
 
-This file contains the strings shown in the Home Assistant UI when setting up or configuring the integration. It has fewer keys (~40) and is lower priority if you want to start small.
+This file contains the strings shown in the Home Assistant UI when setting up or configuring the integration. It has about 700 keys and is lower priority if you want to start small.
 
 ### Step 3 – Replace English values with your language
 

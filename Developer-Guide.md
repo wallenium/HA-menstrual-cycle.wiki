@@ -9,8 +9,9 @@ The integration follows a straightforward data flow:
 - `const.py` centralizes domain names, storage keys, service constants, and shared attribute names.
 - `model.py` holds the cycle calculation logic and normalized model generation.
 - `sensor.py` exposes Home Assistant sensor state and attributes for dashboards and automations.
-- `__init__.py` wires the integration together, registers services, serves frontend resources, and handles setup/teardown.
-- `www/*.js` renders the frontend cards based on the sensor attributes.
+- `__init__.py` wires the integration together, registers services, serves frontend resources, registers the optional sidebar dashboard and handles setup/teardown.
+- `www/*.js` renders the frontend cards and the dashboard panel based on the sensor attributes.
+- Besides the sensors the integration provides a calendar (`calendar.py`), a to-do list (`todo.py`), an image (`image.py`) and an event entity (`event.py`).
 
 ## File structure and why each file exists
 
@@ -23,9 +24,18 @@ The integration follows a straightforward data flow:
 | `custom_components/menstruation_cycle/sensor.py` | Sensor entity implementation |
 | `custom_components/menstruation_cycle/storage.py` | Persistent storage and normalization |
 | `custom_components/menstruation_cycle/services.yaml` | Service descriptions for Home Assistant UI |
-| `custom_components/menstruation_cycle/statistics.py` | Analytics helpers and doctor-report generation |
+| `custom_components/menstruation_cycle/statistics.py` | Analytics helpers and doctor-report generation (`generate_doctor_report_html`) |
+| `custom_components/menstruation_cycle/wall_calendar.py` | Printable year calendar (`export_wall_calendar`) |
+| `custom_components/menstruation_cycle/backup.py` | Full backup and restore |
+| `custom_components/menstruation_cycle/badges.py` | Progress badges |
+| `custom_components/menstruation_cycle/calendar.py`, `ical.py` | Native calendar entity and the optional calendar feed (ICS) |
+| `custom_components/menstruation_cycle/image.py`, `todo.py`, `event.py`, `logbook.py` | Phase image, hospital-bag list, cycle events, logbook entries |
+| `custom_components/menstruation_cycle/repairs.py`, `diagnostics.py` | Repair issues and diagnostics |
+| `custom_components/menstruation_cycle/www/menstruation-cycle-dashboard-panel.js` | The sidebar dashboard (one large file, loaded by the sidebar panel) |
 | `custom_components/menstruation_cycle/www/*.js` | Lovelace custom cards and shared assets |
 | `tests/*.js`, `tests/*.py` | Lightweight frontend and backend regression tests |
+| `tools/real_ha/` | Tests against a real Home Assistant, the browser check (including accessibility with axe-core) and the screenshot generator |
+| `contract.json`, `tools/contract.py` | The public contract (services and fields) that tests compare against |
 
 ## Key concepts
 
@@ -48,6 +58,10 @@ The integration follows a straightforward data flow:
 - `menopause_data`
 - `noncycle_data`
 - `cycle_length_override`
+- `onboarding_stage`, `visibility_level` (per profile settings)
+- `hospital_bag_items`
+
+The saved layout and look of the dashboard live in separate stores (`menstruation_cycle.history.dashboard_prefs`, `.household_inventory`).
 
 ### Legacy storage key support
 `STORAGE_KEY_LEGACY = "menstruation_gauge.history"` allows migration from the older domain naming. `MenstruationStorage.async_load()` checks the current store first, then the legacy store.
@@ -56,7 +70,7 @@ The integration follows a straightforward data flow:
 `__init__.py` registers the domain services. Service definitions live in `services.yaml`, but the actual behavior and validation live in Python.
 
 ### Lovelace resource serving
-`__init__.py` builds versioned resource URLs from `manifest.json` and registers the JS bundles as Lovelace module resources. This keeps HACS installs easier and reduces manual resource setup.
+`__init__.py` serves the files from `www/` under `/menstruation_cycle/...`, builds versioned URLs from the version in `manifest.json` and registers the card files as Lovelace module resources (for dashboards in storage mode). The dashboard panel is not a resource: the sidebar panel loads it directly. The sidebar panel exists only when the option `dashboard_enabled` ("Show Cycle Dashboard in sidebar") is on; it is off by default.
 
 ## Why this structure matters
 
@@ -86,7 +100,7 @@ The integration follows a straightforward data flow:
 
 1. Add the new JS file under `custom_components/menstruation_cycle/www/`.
 2. Register the custom element and `window.customCards` metadata.
-3. Add the resource to the Lovelace resource tuple in `__init__.py`.
+3. Add the file name to the `CARD_FILES` list in `__init__.py` (this serves it and registers the Lovelace resource).
 4. Add or update tests in `/tests` for rendering or config behavior.
 5. Document the card in [`Cards-Documentation.md`](Cards-Documentation.md).
 
@@ -101,7 +115,8 @@ The integration follows a straightforward data flow:
 ## Testing approach
 
 Current tests are lightweight and close to the changed surface:
-- JavaScript card tests can be run directly with `node tests/<file>.test.js`
+- JavaScript card tests can be run directly with `node tests/<file>.test.js`; check the exit code and look for error lines, not only for "ok"
+- `tools/real_ha/` runs the integration against a real Home Assistant and drives the cards and the panel in a real browser (`browser_check.py`, `run.sh`, `browser.sh`)
 - Backend behavior is covered by targeted Python tests in `/tests`
 - For docs-only changes, validate markdown structure, links, and affected examples manually
 

@@ -10,7 +10,7 @@ It is designed for people who want menstrual-cycle data to stay inside Home Assi
 
 - HACS-ready integration with UI setup
 - Multiple profiles in one Home Assistant instance
-- A ready-made **Cycle Dashboard** in the sidebar (today actions, forecasts, charts, calendar, supplies, doctor report, own views, Teen design)
+- An optional, ready-made **Cycle Dashboard** in the sidebar (today actions, forecasts, charts, calendar, supplies, doctor report, own views, Teen design); switch it on in the integration options, see [Dashboard Panel](Dashboard-Panel#switch-it-on)
 - Interactive and compact dashboard cards
 - Cycle history, predictions, statistics, and heatmap views
 - Product usage logging and household inventory workflows
@@ -22,46 +22,43 @@ It is designed for people who want menstrual-cycle data to stay inside Home Assi
 2. Search for **menstruation cycle** and install the integration
 3. Add a user profile with a friendly name
 4. Restart Home Assistant
-5. Open **Cycle Dashboard** in the sidebar, or add a card such as `custom:menstruation-gauge-card` (the "Add card" dialog shows a preview)
-6. Add the daily refresh automation from [`/examples/daily_recalculate_days_until_next_start.yaml`](../examples/daily_recalculate_days_until_next_start.yaml)
+5. Add a card such as `custom:menstruation-gauge-card` (the "Add card" dialog shows a preview), or switch on the sidebar **Cycle Dashboard**: **Settings → Devices & Services → Menstruation Cycle → Configure → Show Cycle Dashboard in sidebar** (it is off by default)
+6. Add the daily refresh automation from [`/examples/daily_recalculate_days_until_next_start.yaml`](https://github.com/wallenium/HA-menstrual-cycle/blob/main/examples/daily_recalculate_days_until_next_start.yaml)
 
 ## Documentation Pages
 
-- [Installation Guide](Installation.md)
-- [Dashboard Panel](Dashboard-Panel.md)
-- [Cards & Configuration](Cards-Documentation.md)
-- [Services & Automations](Services-&-Automations.md)
-- [FAQ & Troubleshooting](FAQ-&-Troubleshooting.md)
-- [Developer Guide](Developer-Guide.md)
+- [Installation Guide](Installation)
+- [Dashboard Panel](Dashboard-Panel)
+- [Cards & Configuration](Cards-Documentation)
+- [Services & Automations](Services-&-Automations)
+- [FAQ & Troubleshooting](FAQ-&-Troubleshooting)
+- [Developer Guide](Developer-Guide)
+- [Translation Guide](Translation-&-l18n)
+- [Disclaimer](Disclaimer)
 
 ## Repository Structure
 
 ```text
 HA-menstrual-cycle/
-├── .github
-│   ├── hacs.yml
-│   └── hassfest.yml
-├── hacs.json
-├── README.md
-├── DISCLAIMER.md
-├── examples
-│   └── daily_recalculate_days_until_next_start.yaml
+├── .github/workflows/        (hacs, hassfest, lint, real-ha tests)
+├── blueprints/automation/menstruation_cycle/   (15 automation blueprints)
+├── docs/screenshots/         (README images)
+├── examples/                 (daily refresh and dashboard examples)
+├── tests/                    (JavaScript and Python tests)
+├── tools/real_ha/            (tests against a real Home Assistant, browser check)
+├── CHANGELOG.md  LICENSE  README.md  contract.json  hacs.json  ruff.toml
 └── custom_components/
     └── menstruation_cycle/
-        ├── __init__.py
-        ├── config_flow.py
-        ├── const.py
-        ├── manifest.json
-        ├── model.py
-        ├── sensor.py
-        ├── services.yaml
-        ├── storage.py
-        ├── strings.json
-        ├── translations/
-        │   ├── de.json
-        │   └── en.json
+        ├── __init__.py       services, resources, sidebar panel
+        ├── config_flow.py    UI setup and options
+        ├── const.py  model.py  sensor.py  storage.py  statistics.py
+        ├── calendar.py  ical.py  image.py  todo.py  event.py  logbook.py
+        ├── backup.py  badges.py  wall_calendar.py  repairs.py  diagnostics.py
+        ├── manifest.json  services.yaml  strings.json  icons.json
+        ├── translations/     (de, en, es, fr, sv)
+        ├── assets/  brand/
         └── www/
-            ├── menstruation-cycle-dashboard-panel.js
+            ├── menstruation-cycle-dashboard-panel.js   (sidebar dashboard)
             ├── menstruation-gauge-card.js
             ├── menstruation-cycle-card-compact.js
             ├── menstruation-cycle-compact-status-card.js
@@ -75,7 +72,7 @@ HA-menstrual-cycle/
             ├── menstruation-support-card.js
             ├── menstruation-functions.js
             ├── menstruation-i18n.js
-            └── translations/
+            └── translations/ (de, en, es, fr, sv)
 ```
 
 ## Why This Structure?
@@ -102,7 +99,7 @@ HA-menstrual-cycle/
 - Improves maintainability and traceability.
 
 ### `www/*.js`
-- Lovelace cards are JavaScript resources.
+- Lovelace cards and the sidebar dashboard are JavaScript resources.
 - The integration serves these files under `/menstruation_cycle/...`.
 
 ### `services.yaml`

@@ -1,4 +1,4 @@
-# Disclaimer Menstruation Gauge
+# Disclaimer HA Menstruation Cycle
 
 ## Deutsch
 
@@ -25,7 +25,7 @@ Zyklusdaten sind besonders sensible Gesundheitsdaten.
 Bitte nur so viele Daten erfassen wie nötig, Zugriffe beschränken, Backups schützen und bei Cloud-/Remote-Zugriff zusätzliche Sicherheitsmaßnahmen nutzen.
 Die Verantwortung für Speicherung, Zugriffsschutz und Weitergabe liegt bei der betreibenden Person/Instanz.
 
-Für Menschen, die befürchten müssen, dass Dritte Einsicht in diesen Sensor erhalten (z. B. bei politischer Repression oder rechtlichem Zwang wie Subpoenas), besteht die Möglichkeit, per Shell-Command einen jeweiligen `erase history`-Aufruf für betroffene Sensoren auszulösen. Dadurch werden die aktuellen Attribute dieser Integration gelöscht.
+Für Menschen, die befürchten müssen, dass Dritte Einsicht in diesen Sensor erhalten (z. B. bei politischer Repression oder rechtlichem Zwang wie Subpoenas), besteht die Möglichkeit, den Dienst `menstruation_cycle.erase_all_history` (mit `erase_all: true`) für betroffene Profile aufzurufen, auch per Shell-Command oder Automation. Der Dienst ist nur für Administratoren aufrufbar und löscht die gespeicherte Zyklushistorie (die Zyklusstart-Daten); Symptom-, Produkt- und weitere Einträge bleiben dabei erhalten. Zum vollständigen Entfernen eines Profils: Profil in Home Assistant löschen und die anschließende Meldung unter Einstellungen > Reparaturen mit "alles löschen" beantworten. Bereits exportierte Dateien (`/config/menstruation_cycle_exports/`) und der Recorder (Verlauf, Langzeitstatistik) sind davon nicht betroffen. Die Sichtbarkeitsstufe "Private" blendet die Daten zusätzlich im Sensor aus.
 
 In welchem Umfang Daten zusätzlich an anderen Stellen gespeichert wurden und daher weitergehende Löschungen notwendig sind (z. B. InfluxDB, Backups, externe Dashboards), muss im Einzelfall eigenverantwortlich geprüft und durchgeführt werden.
 
@@ -60,7 +60,7 @@ Cycle data is highly sensitive health data.
 Collect only what is necessary, restrict access, protect backups, and add safeguards for cloud/remote access.
 Responsibility for storage, access control, and data sharing remains with the operating user/instance.
 
-For people who may face third-party access risks (e.g. political repression or legal compulsion such as subpoenas), it is possible to trigger a per-sensor `erase history` action via shell command. This removes the current attributes of this integration.
+For people who may face third-party access risks (e.g. political repression or legal compulsion such as subpoenas), it is possible to call the service `menstruation_cycle.erase_all_history` (with `erase_all: true`) for the affected profiles, also by shell command or automation. The service can only be called by administrators and deletes the stored cycle history (the cycle start dates); symptom, product and other entries are kept. To remove a profile completely: delete the profile in Home Assistant and answer the notice under Settings > Repairs with "delete everything". Files you already exported (`/config/menstruation_cycle_exports/`) and the recorder (history, long-term statistics) are not affected. The visibility level "Private" additionally hides the data in the sensor.
 
 To what extent data was additionally stored elsewhere and therefore requires broader deletion (e.g. InfluxDB, backups, external dashboards) must be assessed and handled case by case by the operator.
 

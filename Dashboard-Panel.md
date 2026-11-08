@@ -1,6 +1,6 @@
 # Dashboard Panel
 
-The integration adds a full dashboard to the Home Assistant sidebar: **Cycle Dashboard**. It needs no card configuration. Open it, pick a profile and everything is there: today's actions, forecasts, charts, calendar, supplies, statistics and a doctor report. It is the best place to start, the [cards](Cards-Documentation) are for building your own Lovelace dashboards.
+The integration can add a full dashboard to the Home Assistant sidebar: **Cycle Dashboard** (see [Switch it on](#switch-it-on); it is off by default). It needs no card configuration. Open it, pick a profile and everything is there: today's actions, forecasts, charts, calendar, supplies, statistics and a doctor report. It is the best place to start, the [cards](Cards-Documentation) are for building your own Lovelace dashboards.
 
 The screenshots on this page show invented demo data (one profile, eight cycles).
 
@@ -10,6 +10,7 @@ The screenshots on this page show invented demo data (one profile, eight cycles)
 
 ## Contents
 
+- [Switch it on](#switch-it-on)
 - [Header](#header)
 - [Today card and quick log](#today-card-and-quick-log)
 - [Cards of the dashboard](#cards-of-the-dashboard)
@@ -19,6 +20,10 @@ The screenshots on this page show invented demo data (one profile, eight cycles)
 - [Privacy](#privacy)
 - [Phone](#phone)
 - [Good to know](#good-to-know)
+
+## Switch it on
+
+The sidebar page is optional and **off by default**. To switch it on (or off again) open **Settings → Devices & Services → Menstruation Cycle → Configure** and enable **Show Cycle Dashboard in sidebar**. Your cards and dashboards keep working either way. Settings you make in the dashboard are saved per Home Assistant user and profile.
 
 ## Header
 

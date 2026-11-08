@@ -1,6 +1,6 @@
 # Installation
 
-This guide covers HACS installation, manual installation, resource registration, cache clearing, restarts, and the most common first-run problems.
+This guide covers HACS installation, manual installation, resource registration, cache clearing, restarts, and the most common first-run problems. Card examples assume a profile named *Anna*, whose main sensor is `sensor.menstruation_anna` (the entity ID follows the profile name; check yours under **Settings → Devices & Services → Entities**).
 
 ## Install with HACS
 
@@ -20,20 +20,24 @@ This guide covers HACS installation, manual installation, resource registration,
 3. Search for **Menstruation Cycle**.
 4. Create the first profile with a friendly name and icon.
 
-### Step 4 - Add a dashboard card
-After the restart, the integration registers its card resources automatically. Add a manual card with:
+### Step 4 - Add a dashboard card or switch on the Cycle Dashboard
+After the restart, the integration registers its card resources automatically (see [Resource registration](#resource-registration)). You have two options, which can be combined:
+
+**A. Add a card.** In the dashboard editor choose **Add card** and pick one of the Menstruation cards (the dialog shows a live preview), or add one manually:
 
 ```yaml
-type: custom:menstruation-cycle-card
-entity: sensor.anna
+type: custom:menstruation-gauge-card
+entity: sensor.menstruation_anna
 title: Cycle Overview
 show_editor: true
 show_fertile_period: true
 calendar_edit_enabled: true
 ```
 
+**B. Switch on the Cycle Dashboard.** It is an optional page in the sidebar with all cards ready-made and is **off by default**: open **Settings → Devices & Services → Menstruation Cycle → Configure** and enable **Show Cycle Dashboard in sidebar**. See [Dashboard Panel](Dashboard-Panel).
+
 ### Step 5 - Add the daily refresh automation
-Import or recreate [`/examples/daily_recalculate_days_until_next_start.yaml`](../examples/daily_recalculate_days_until_next_start.yaml) so date-based values such as `days_until_next_start` stay current.
+Import or recreate [`/examples/daily_recalculate_days_until_next_start.yaml`](https://github.com/wallenium/HA-menstrual-cycle/blob/main/examples/daily_recalculate_days_until_next_start.yaml) so date-based values such as `days_until_next_start` stay current.
 
 ```yaml
 alias: Menstruation Cycle - Daily Recalculate days_until_next_start
@@ -47,31 +51,33 @@ action:
 
 ## Manual installation (without HACS)
 
-1. Copy `/home/runner/work/HA-menstrual-cycle/HA-menstrual-cycle/custom_components/menstruation_cycle` to your Home Assistant config directory as `/config/custom_components/menstruation_cycle`.
+1. Copy the folder `custom_components/menstruation_cycle` of the repository to `/config/custom_components/menstruation_cycle`.
 2. Restart Home Assistant.
-3. Open **Settings → Dashboards → Resources** and register these JavaScript module resources:
+3. Add the integration under **Settings → Devices & Services**.
+4. Add one profile per tracked person.
+5. Add cards to your dashboard or switch on the Cycle Dashboard (see step 4 above).
 
-| Resource | Type |
+## Resource registration
+
+The integration registers its JavaScript files itself as dashboard resources (type *JavaScript module*, URL `/menstruation_cycle/<file>?v=<version>`), for HACS and for manual installs alike. Nothing to do if your dashboards are in the default **storage mode**. The sidebar dashboard loads its own file and needs no resource.
+
+Only if you manage resources in YAML (`lovelace: mode: yaml`) must you add them yourself, with the type `module`:
+
+| Resource | Purpose |
 | --- | --- |
-| `/menstruation_cycle/menstruation-cycle-card.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-cycle-card-compact.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-cycle-compact-status-card.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-cycle-history-card-row.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-cycle-heatmap-card.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-calendar-card.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-countdown-timer.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-product-inventory-card.js` | JavaScript module |
-| `/menstruation_cycle/menstruation-statistics-card.js` | JavaScript module |
-
-Optional shared helper resource if you want to load it explicitly:
-
-| Optional helper | Type |
-| --- | --- |
-| `/menstruation_cycle/menstruation-icons.js` | JavaScript module |
-
-4. Add the integration under **Settings → Devices & Services**.
-5. Add one profile per tracked person.
-6. Add cards to your dashboard.
+| `/menstruation_cycle/menstruation-i18n.js` | Translations (shared) |
+| `/menstruation_cycle/menstruation-functions.js` | Shared helpers |
+| `/menstruation_cycle/menstruation-gauge-card.js` | Gauge card |
+| `/menstruation_cycle/menstruation-cycle-card-compact.js` | Status badge card |
+| `/menstruation_cycle/menstruation-cycle-compact-status-card.js` | Compact status card |
+| `/menstruation_cycle/menstruation-cycle-history-card-row.js` | History row card |
+| `/menstruation_cycle/menstruation-cycle-heatmap-card.js` | Heatmap card |
+| `/menstruation_cycle/menstruation-calendar-card.js` | Calendar card |
+| `/menstruation_cycle/menstruation-countdown-timer.js` | Countdown timer card |
+| `/menstruation_cycle/menstruation-product-inventory-card.js` | Product inventory card |
+| `/menstruation_cycle/menstruation-statistics-card.js` | Statistics card |
+| `/menstruation_cycle/menstruation-support-card.js` | Support card |
+| `/menstruation_cycle/menstruation-pill-card.js` | Pill pack card |
 
 ## Screenshots and visual references
 
@@ -111,8 +117,9 @@ If cards still show an old frontend after an upgrade:
 | Cards do not appear | Missing resource registration or stale cache | Restart HA, verify resources, then clear browser cache |
 | `Custom element doesn't exist` | Wrong card type or missing JS resource | Confirm the exact `custom:` type and resource URL |
 | Services are missing | Integration not loaded yet | Restart HA and verify the integration is configured |
-| Sensor stays unavailable | Profile setup incomplete or entity renamed | Reopen the integration and check the created sensor entity IDs |
-| Manual install works partly but not fully | Some resources were skipped | Register all 9 card resources listed above |
+| Sensor stays unavailable | Profile setup incomplete or entity renamed | Reopen the integration and check the created sensor entity IDs (`sensor.menstruation_<name>`) |
+| Cards missing with YAML-mode dashboards | The resources are only registered automatically in storage mode | Add all 13 resources listed under [Resource registration](#resource-registration) |
+| No "Cycle Dashboard" in the sidebar | The sidebar page is off by default | Enable **Show Cycle Dashboard in sidebar** in the integration options |
 | Old card still used after update | Browser cached prior JS bundle | Force reload or clear cache |
 
 ## First-run checklist
@@ -122,5 +129,5 @@ If cards still show an old frontend after an upgrade:
 - [ ] Profile created
 - [ ] Sensor entity confirmed
 - [ ] Daily refresh automation added
-- [ ] At least one dashboard card added
+- [ ] At least one dashboard card added, or the Cycle Dashboard switched on
 - [ ] Cache cleared if the frontend looks outdated

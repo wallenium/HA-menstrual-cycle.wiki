@@ -1,6 +1,6 @@
 # Cards & Configuration
 
-This page documents every card of the integration. Card examples assume a profile sensor such as `sensor.anna`. If you only want a ready-made dashboard, use the **[Dashboard Panel](Dashboard-Panel)** in the sidebar instead: it contains all of these cards and needs no configuration.
+This page documents every card of the integration. Card examples assume a profile sensor such as `sensor.menstruation_anna`. If you only want a ready-made dashboard, use the **[Dashboard Panel](Dashboard-Panel)** in the sidebar instead: it contains all of these cards and needs no configuration.
 
 All cards appear in the "Add card" dialog of Home Assistant with a live preview of your first cycle sensor (the statistics, support and inventory cards have no preview). Every card works with the standard card editor; the YAML options below are optional.
 
@@ -51,7 +51,7 @@ Daily-use card: the cycle as a ring with today's position, the days until the ne
 
 ```yaml
 type: custom:menstruation-gauge-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 friendly_name: Anna
 title: Cycle of Anna
 period_duration_days: learnt
@@ -89,7 +89,7 @@ Minimal phase and day indicator for glanceable status.
 
 ```yaml
 type: custom:menstruation-cycle-compact-status
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Status
 show_title: false
 ```
@@ -113,7 +113,7 @@ Timeline-style overview for historical periods, predicted cycles, and special st
 
 ```yaml
 type: custom:menstruation-cycle-history-card-row
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Cycle History
 max_rows: 12
 show_fertile_window: true
@@ -147,7 +147,7 @@ Long-term heatmap for pattern review across many cycles. Prepared for additional
 
 ```yaml
 type: custom:menstruation-cycle-heatmap-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Cycle Heatmap
 max_cycles: 18
 period_duration_days: 5
@@ -156,7 +156,7 @@ show_predicted_cycles: true
 num_predicted_cycles: 6
 cycle_alignment: bottom
 symptom_entities:
-  - entity: sensor.anna_pms_nausea
+  - entity: sensor.menstruation_anna_pms_nausea
     name: Nausea
     icon: mdi:emoticon-sick-outline
 ```
@@ -171,7 +171,7 @@ symptom_entities:
 | `show_predicted_cycles` | Show forecasts |
 | `num_predicted_cycles` | Limit future cycles |
 | `cycle_alignment` | `top` or `bottom` alignment |
-| `symptom_entities` | Experimental overlay inputs |
+| `symptom_entities` | Experimental overlay inputs: a list of entity IDs or of objects with `entity`, `name` and `icon` |
 
 **Use cases:** spotting recurring timing patterns  
 **Recommended companions:** history row, statistics
@@ -186,7 +186,7 @@ Month view with period, fertile window, ovulation, and cycle-day details.
 
 ```yaml
 type: custom:menstruation-calendar-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Cycle Calendar
 show_fertile_period: true
 show_ovulation_marker: true
@@ -220,7 +220,7 @@ Product replacement timer with direct `menstruation_cycle.log_product_usage` int
 
 ```yaml
 type: custom:menstruation-countdown-timer
-entity: sensor.anna
+entity: sensor.menstruation_anna
 tampon_duration: 4
 pad_duration: 4
 cup_duration: 7
@@ -236,6 +236,8 @@ liner_duration: 8
 | `cup_duration` | Hours before reminder |
 | `underwear_duration` | Hours before reminder |
 | `liner_duration` | Hours before reminder |
+| `product_animations` | Fill animation while the timer runs (`true` by default) |
+| `animation_style` | `realistic` (default) or `avoid_blood` |
 
 **Use cases:** active-period reminders and one-tap logging  
 **Recommended companions:** statistics, inventory card
@@ -286,7 +288,7 @@ Statistics, hygiene usage review, and doctor-report export entry point.
 
 ```yaml
 type: custom:menstruation-statistics-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Statistics
 ```
 
@@ -294,6 +296,8 @@ title: Statistics
 | --- | --- |
 | `entity` or `entry_id` | Target profile |
 | `title` | Card title |
+| `days_back` | Days included in the doctor report (default 180) |
+| `show_badge_highlights` | Show the badge highlights (`true` by default) |
 
 **Use cases:** planning, usage review, report preparation  
 **Recommended companions:** heatmap, countdown timer, inventory card
@@ -329,7 +333,7 @@ Small card: a status banner (Neutral, Fertile, Period, PMS, ...), the cycle day 
 
 ```yaml
 type: custom:menstruation-cycle-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 ```
 
 | Option | Purpose |
@@ -349,7 +353,7 @@ Blister view of the pill pack: taken pills (check mark), pause days, today's pil
 
 ```yaml
 type: custom:menstruation-pill-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 title: Pill pack
 show_legend: true
 ```
@@ -373,7 +377,7 @@ Age-appropriate help for young people in the early stages: school-day helper rem
 
 ```yaml
 type: custom:menstruation-support-card
-entity: sensor.anna
+entity: sensor.menstruation_anna
 show_reminders: true
 show_glossary: true
 show_phases_graphic: true
@@ -403,19 +407,19 @@ show_school_scenarios: true
 type: vertical-stack
 cards:
   - type: custom:menstruation-gauge-card
-    entity: sensor.anna
+    entity: sensor.menstruation_anna
     title: Cycle Overview
     show_editor: true
     show_fertile_period: true
     calendar_edit_enabled: true
   - type: custom:menstruation-countdown-timer
-    entity: sensor.anna
+    entity: sensor.menstruation_anna
     tampon_duration: 4
     pad_duration: 4
     cup_duration: 7
     underwear_duration: 6
     liner_duration: 8
   - type: custom:menstruation-statistics-card
-    entity: sensor.anna
+    entity: sensor.menstruation_anna
     title: Statistics
 ```
